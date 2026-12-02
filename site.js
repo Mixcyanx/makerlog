@@ -19,6 +19,107 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    if (!reducedMotion.matches) entry.target.classList.add('arrive');
+    observer.unobserve(entry.target);
+  }
+}, { threshold: 0.15 }) : null;
+
+function createCard(project, index) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.style.setProperty('--delay', (index % 3) * 55 + 'ms');
+  const preview = document.createElement('div');
+  preview.className = 'card-preview';
+  const image = document.createElement('img');
+  image.src = project.image;
+  image.alt = project.alt;
+  image.width = 1000;
+  image.height = 600;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  preview.append(image);
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  const label = document.createElement('p');
+  label.className = 'kicker';
+  label.textContent = project.label;
+  if (project.month) {
+    const time = document.createElement('time');
+    time.dateTime = project.month;
+    time.textContent = ' · ' + project.month;
+    label.append(time);
+  }
+  const title = document.createElement('h3');
+  title.textContent = project.title;
+  const description = document.createElement('p');
+  description.textContent = project.description;
+  body.append(label, title, description);
+  if (project.tags) {
+    const tags = document.createElement('ul');
+    tags.className = 'tags';
+    for (const tag of project.tags) {
+      const item = document.createElement('li');
+      item.textContent = tag;
+      tags.append(item);
+    }
+    body.append(tags);
+  }
+  const links = document.createElement('div');
+  links.className = 'card-links';
+  const link = document.createElement('a');
+  link.href = project.url;
+  link.textContent = project.repository ? '開啟展示 ↗' : '查看詳情 ↗';
+  link.setAttribute('aria-label', link.textContent + ' ' + project.title);
+  links.append(link);
+  if (project.repository) {
+    const source = document.createElement('a');
+    source.href = project.repository;
+    source.textContent = 'GitHub ↗';
+    source.setAttribute('aria-label', 'GitHub 原始碼 ' + project.title);
+    links.append(source);
+  }
+  body.append(links);
+  card.append(preview, body);
+  return {
+    card,
+    category: project.category,
+    text: [project.title, project.label, project.description, project.month, ...(project.tags ?? [])].join(' ').toLowerCase()
+  };
+}
+
+function setupSpotlight(projects) {
+  const controls = document.querySelector('.spotlight-controls');
+  const panel = document.querySelector('#spotlight');
+  const buttons = projects.map((project, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = project.title;
+    button.setAttribute('aria-controls', panel.id);
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      const image = panel.querySelector('img');
+      image.src = project.image;
+      image.alt = project.alt;
+      panel.querySelector('.kicker').textContent = project.label;
+      panel.querySelector('h3').textContent = project.title;
+      panel.querySelector('.spotlight-copy > p:not(.kicker)').textContent = project.description;
+      panel.querySelector('.button').href = project.url;
+      panel.querySelector('.spotlight-links a:last-child').href = project.repository;
+      panel.classList.remove('switch');
+      if (!reducedMotion.matches) requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('switch')));
+    });
+    return button;
+  });
+  controls.replaceChildren(...buttons);
+  controls.hidden = false;
+}
+
 const grid = document.querySelector('#projects');
 
 async function loadProjects() {
@@ -26,48 +127,37 @@ async function loadProjects() {
   if (!response.ok) throw new Error('Projects unavailable');
   const projects = await response.json();
   const filters = document.querySelector('.filters');
+  const search = document.querySelector('#project-search');
   const status = document.querySelector('#filter-status');
-  const cards = projects.map((project) => {
-    const card = document.createElement('article');
-    card.className = 'card';
-    const image = document.createElement('img');
-    image.src = project.image;
-    image.alt = project.alt;
-    image.width = 800;
-    image.height = 400;
-    const body = document.createElement('div');
-    body.className = 'card-body';
-    const label = document.createElement('p');
-    label.className = 'kicker';
-    label.textContent = project.label;
-    const title = document.createElement('h3');
-    title.textContent = project.title;
-    const description = document.createElement('p');
-    description.textContent = project.description;
-    const link = document.createElement('a');
-    link.href = project.url;
-    link.textContent = '查看詳情 ↗';
-    link.setAttribute('aria-label', '查看「' + project.title + '」詳情');
-    body.append(label, title, description, link);
-    card.append(image, body);
-    return { card, category: project.category };
-  });
+  const cards = projects.map(createCard);
+  let category = 'all';
+
+  function updateResults() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const { card, category: projectCategory, text } of cards) {
+      const visible = (category === 'all' || category === projectCategory) && terms.every((term) => text.includes(term));
+      card.hidden = !visible;
+      if (visible) count += 1;
+    }
+    status.textContent = count ? '顯示 ' + count + ' 件作品' : '找不到相符的作品';
+  }
+
   grid.replaceChildren(...cards.map(({ card }) => card));
+  for (const { card } of cards) observer?.observe(card);
   document.querySelector('#project-links').hidden = true;
-  filters.hidden = false;
+  document.querySelector('.work-tools').hidden = false;
+  setupSpotlight(projects.slice(0, 3));
+  updateResults();
+  search.addEventListener('input', updateResults);
   filters.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-filter]');
     if (!button) return;
-    for (const element of filters.querySelectorAll('button')) {
-      element.setAttribute('aria-pressed', String(element === button));
+    for (const option of filters.querySelectorAll('button')) {
+      option.setAttribute('aria-pressed', String(option === button));
     }
-    const selected = button.dataset.filter;
-    let count = 0;
-    for (const { card, category } of cards) {
-      card.hidden = selected !== 'all' && selected !== category;
-      if (!card.hidden) count += 1;
-    }
-    status.textContent = '顯示 ' + count + ' 件作品';
+    category = button.dataset.filter;
+    updateResults();
   });
 }
 
@@ -81,13 +171,4 @@ if (grid) {
   });
 }
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('arrive');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.15 });
-  for (const element of document.querySelectorAll('.timeline li, .resume')) observer.observe(element);
-}
+for (const element of document.querySelectorAll('.timeline li, .resume')) observer?.observe(element);

@@ -3,36 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="莊鈞全的互動式個人作品集，收錄 Unity 互動遊戲、轉速量測與 USB HID 裝置。">
+<meta name="description" content="莊鈞全的互動式個人作品集，收錄 Webphoon 3D 視覺化、CORA AI、WebTyper 與互動遊戲。">
 <title>MakerLog｜莊鈞全的個人作品集</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#f7faf9">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="header"><div class="wrap bar">
-<a class="brand" href="./"><span class="mark">M</span> MakerLog</a>
+<a class="brand" href="./"><img class="mark" src="assets/makerlog-logo.png" width="36" height="36" alt=""> MakerLog</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">選單</button>
-<nav id="nav" aria-label="主選單"><a href="#works">作品展間</a><a href="#timeline">開發紀錄</a><a href="#about">關於我</a></nav>
+<nav id="nav" aria-label="主選單"><a href="#featured">焦點作品</a><a href="#works">作品展間</a><a href="#timeline">開發紀錄</a><a href="#about">關於我</a></nav>
 </div></header>
 <main id="main">
 <section class="wrap hero">
 <div><p class="kicker">莊鈞全 <span>／</span> 個人作品集</p>
 <h1>把點子做成<br><em>能操作的作品。</em></h1>
-<p class="intro">從 Unity 互動遊戲到硬體裝置，記錄每個作品想解決的問題、採用的技術，以及從構想到實作的過程。</p>
+<p class="intro">從 3D 網頁、AI 互動到硬體裝置，記錄每個作品想解決的問題，以及從構想到實作的過程。</p>
 <a class="button" href="#works">查看作品 <span aria-hidden="true">↘</span></a></div>
-<img class="hero-image" src="assets/bench.png" width="960" height="660" alt="深藍色工作台的概念插畫，包含訊號波形、電路與操作介面">
+<div class="hero-art"><img class="hero-image" src="assets/bench.png" width="960" height="660" alt="深藍色工作台的概念插畫，包含訊號波形、電路與操作介面"></div>
+</section>
+<section id="featured" class="wrap section featured">
+<p class="kicker">FEATURED PROJECTS</p><h2>焦點作品</h2>
+<div class="spotlight-controls" role="group" aria-label="切換焦點作品" hidden></div>
+<div id="spotlight" class="spotlight">
+<img src="assets/webphoon.webp" width="1000" height="600" alt="Webphoon 公開作品畫面">
+<div class="spotlight-copy"><p class="kicker">3D 視覺化</p><h3>Webphoon｜風域</h3><p>在可操作的 3D 地球上切換視角與圖層，探索颱風動態。</p><div class="spotlight-links"><a class="button" href="https://mixcyanx.github.io/Webphoon/">開啟展示 ↗</a><a href="https://github.com/Mixcyanx/Webphoon">GitHub ↗</a></div></div>
+</div>
 </section>
 <section id="works" class="showcase"><div class="wrap">
 <p class="kicker">SELECTED WORK</p><h2>作品展間</h2>
-<div class="filters" aria-label="作品分類" hidden><button aria-pressed="true" data-filter="all">全部</button><button aria-pressed="false" data-filter="web">網頁</button><button aria-pressed="false" data-filter="game">遊戲</button><button aria-pressed="false" data-filter="hardware">硬體</button></div>
-<p id="filter-status" class="sr" role="status"></p>
+<div class="work-tools" hidden><div class="filters" role="group" aria-label="作品分類"><button aria-pressed="true" data-filter="all">全部</button><button aria-pressed="false" data-filter="web">網頁</button><button aria-pressed="false" data-filter="game">遊戲</button><button aria-pressed="false" data-filter="hardware">硬體</button></div>
+<label class="search">搜尋作品<input id="project-search" type="search" placeholder="例如 Web Bluetooth、遊戲"></label></div>
+<p id="filter-status" class="work-count" role="status"></p>
 <div class="grid" id="projects"></div>
 <ul id="project-links"><li><a href="projects/unity-rehab.html">Unity 復健互動遊戲</a></li><li><a href="projects/tachometer.html">轉速量測裝置</a></li><li><a href="projects/usb-hid.html">USB HID 操作裝置</a></li><li><a href="projects/makerlog.html">MakerLog</a></li></ul>
+<a class="archive-link" href="https://github.com/Mixcyanx?tab=repositories">瀏覽 GitHub 公開專案 ↗</a>
 </div></section>
 <section id="timeline" class="wrap section"><p class="kicker">DEVELOPMENT LOG</p><h2>開發紀錄</h2>
-<ol class="timeline"><li><time datetime="2026-11">2026 年 11 月</time><div><h3>提出 MakerLog 期中企劃</h3><p>整理作品方向，規劃分類、專案詳情與手機版瀏覽動線。</p></div></li><li><time datetime="2026-12">2026 年 12 月</time><div><h3>製作作品集網站</h3><p>建立靜態頁面，加入作品篩選、獨立詳情頁與可下載的作品履歷。</p></div></li></ol></section>
-<section id="about" class="about"><div class="wrap section about-grid"><div><p class="kicker">ABOUT</p><h2>我是莊鈞全。</h2><p>我把互動設計、程式與硬體實作放進同一個作品集，讓每個作品的用途和開發過程都能被看見。</p><ul class="tags"><li>Unity</li><li>互動設計</li><li>硬體實作</li><li>HTML / CSS / JavaScript</li></ul></div><div class="resume"><h3>作品履歷</h3><p>一頁整理專案方向與使用技術。</p><a class="button" href="assets/resume.pdf" download>下載作品履歷 PDF <span aria-hidden="true">↓</span></a><p id="contact">公開聯絡方式待補。</p></div></div></section>
+<ol class="timeline"><li><time datetime="2026-03">2026 年 3 月</time><div><h3>WebTyper 連接網頁與硬體</h3><p>以藍牙傳送文字，讓開發板模擬 USB 鍵盤。</p></div></li><li><time datetime="2026-04">2026 年 4 月</time><div><h3>CORA AI 與 LIVORO</h3><p>探索互動 Avatar、藥物資訊介面及復健遊戲展示。</p></div></li><li><time datetime="2026-10">2026 年 10 月</time><div><h3>Webphoon 3D 颱風工作台</h3><p>把颱風資料放上可操作的 3D 地球。</p></div></li><li><time datetime="2026-11">2026 年 11 月</time><div><h3>提出 MakerLog 期中企劃</h3><p>整理作品方向，規劃分類、專案詳情與手機版瀏覽動線。</p></div></li><li><time datetime="2026-12">2026 年 12 月</time><div><h3>製作作品集網站</h3><p>建立靜態頁面，加入作品篩選、獨立詳情頁與可下載的作品履歷。</p></div></li></ol></section>
+<section id="about" class="about"><div class="wrap section about-grid"><div><p class="kicker">ABOUT</p><h2>我是莊鈞全。</h2><p>我把互動設計、程式與硬體實作放進同一個作品集，讓每個作品的用途和開發過程都能被看見。</p><ul class="tags"><li>Unity</li><li>互動設計</li><li>硬體實作</li><li>HTML / CSS / JavaScript</li></ul></div><div class="resume"><h3>作品履歷</h3><p>一頁整理專案方向與使用技術。</p><a class="button" href="assets/resume.pdf" download>下載作品履歷 PDF <span aria-hidden="true">↓</span></a><p id="contact"><a href="https://github.com/Mixcyanx">GitHub 個人頁面 ↗</a></p></div></div></section>
 </main>
 <footer class="wrap footer"><span>MakerLog © 2026 莊鈞全</span><a href="#main">回到頂端 ↑</a></footer>
 </body>

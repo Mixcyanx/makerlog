@@ -1,5 +1,127 @@
 [
   {
+    "title": "Webphoon｜風域",
+    "category": "web",
+    "label": "3D 視覺化",
+    "description": "在可操作的 3D 地球上切換視角與圖層，探索颱風動態。",
+    "image": "assets/webphoon.webp",
+    "alt": "Webphoon｜風域公開作品畫面",
+    "url": "https://mixcyanx.github.io/Webphoon/",
+    "repository": "https://github.com/Mixcyanx/Webphoon",
+    "month": "2026-10",
+    "tags": [
+      "3D 地球",
+      "資料視覺化"
+    ]
+  },
+  {
+    "title": "CORA AI SYSTEM",
+    "category": "web",
+    "label": "AI 互動介面",
+    "description": "結合自然語言問答、互動 Avatar 與語音播放的藥物資訊介面。",
+    "image": "assets/cora.webp",
+    "alt": "CORA AI SYSTEM公開作品畫面",
+    "url": "https://mixcyanx.github.io/CORA-AI-SYSTEM/",
+    "repository": "https://github.com/Mixcyanx/CORA-AI-SYSTEM",
+    "month": "2026-04",
+    "tags": [
+      "React",
+      "Avatar",
+      "Web Speech API"
+    ]
+  },
+  {
+    "title": "WebTyper",
+    "category": "hardware",
+    "label": "網頁 × 硬體",
+    "description": "透過 Web Bluetooth 把文字送給 nRF52840，再由裝置以 USB 鍵盤輸入電腦。",
+    "image": "assets/webtyper.webp",
+    "alt": "WebTyper公開作品畫面",
+    "url": "https://mixcyanx.github.io/WebTyper/",
+    "repository": "https://github.com/Mixcyanx/WebTyper",
+    "month": "2026-03",
+    "tags": [
+      "Web Bluetooth",
+      "nRF52840",
+      "USB HID"
+    ]
+  },
+  {
+    "title": "LIVORO",
+    "category": "game",
+    "label": "復健 × 遊戲",
+    "description": "展示智慧復健與認知訓練遊戲系統，從網站了解系統的定位與應用。",
+    "image": "assets/livoro.webp",
+    "alt": "LIVORO公開作品畫面",
+    "url": "https://mixcyanx.github.io/Livoro_Pages/",
+    "repository": "https://github.com/Mixcyanx/Livoro_Pages",
+    "month": "2026-04",
+    "tags": [
+      "復健",
+      "認知訓練"
+    ]
+  },
+  {
+    "title": "雙重 N-Back",
+    "category": "game",
+    "label": "認知訓練",
+    "description": "依設定練習 N-Back，使用視覺與聲音訊號，並回顧最近的訓練。",
+    "image": "assets/dual-n-back.webp",
+    "alt": "雙重 N-Back公開作品畫面",
+    "url": "https://mixcyanx.github.io/Dual-N-Back/",
+    "repository": "https://github.com/Mixcyanx/Dual-N-Back",
+    "month": "2026-10",
+    "tags": [
+      "聲音回饋",
+      "訓練設定"
+    ]
+  },
+  {
+    "title": "軟創畢業學分健檢",
+    "category": "web",
+    "label": "校園工具",
+    "description": "依全人教育、專業課程與選修等分類檢視修課進度。",
+    "image": "assets/credit-audit.webp",
+    "alt": "軟創畢業學分健檢公開作品畫面",
+    "url": "https://mixcyanx.github.io/FJU-SCDI-Credit-Audit/",
+    "repository": "https://github.com/Mixcyanx/FJU-SCDI-Credit-Audit",
+    "month": "2026-09",
+    "tags": [
+      "學分",
+      "修課進度"
+    ]
+  },
+  {
+    "title": "智齡益智園",
+    "category": "game",
+    "label": "益智遊戲",
+    "description": "將認知練習設計成可在網頁開啟的益智遊戲。",
+    "image": "assets/cognitive-games.webp",
+    "alt": "智齡益智園公開作品畫面",
+    "url": "https://mixcyanx.github.io/Cognitive-Games/",
+    "repository": "https://github.com/Mixcyanx/Cognitive-Games",
+    "month": "2026-04",
+    "tags": [
+      "認知練習",
+      "網頁遊戲"
+    ]
+  },
+  {
+    "title": "英文單字模擬測驗",
+    "category": "web",
+    "label": "學習工具",
+    "description": "提供題庫複習與測驗設定，把課堂單字轉成可反覆操作的練習。",
+    "image": "assets/english-quiz.webp",
+    "alt": "英文單字模擬測驗公開作品畫面",
+    "url": "https://mixcyanx.github.io/English-vocabulary-mock-test/",
+    "repository": "https://github.com/Mixcyanx/English-vocabulary-mock-test",
+    "month": "2026-05",
+    "tags": [
+      "題庫",
+      "測驗"
+    ]
+  },
+  {
     "title": "Unity 復健互動遊戲",
     "category": "game",
     "label": "遊戲",
