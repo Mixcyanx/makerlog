@@ -35,8 +35,8 @@
     "category": "hardware",
     "label": "網頁 × 硬體",
     "description": "透過 Web Bluetooth 把文字送給 nRF52840，再由裝置以 USB 鍵盤輸入電腦。",
-    "image": "assets/webtyper.webp",
-    "alt": "WebTyper公開作品畫面",
+    "image": "assets/webtyper-device.jpg",
+    "alt": "WebTyper 的 nRF52840 裝置與 3D 列印外殼",
     "url": "https://mixcyanx.github.io/WebTyper/",
     "repository": "https://github.com/Mixcyanx/WebTyper",
     "month": "2026-03",
@@ -44,7 +44,8 @@
       "Web Bluetooth",
       "nRF52840",
       "USB HID"
-    ]
+    ],
+    "phoneImage": "assets/webtyper-phone.png"
   },
   {
     "title": "LIVORO",

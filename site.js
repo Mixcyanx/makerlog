@@ -28,20 +28,36 @@ const observer = 'IntersectionObserver' in window ? new IntersectionObserver((en
   }
 }, { threshold: 0.15 }) : null;
 
+function renderPreview(preview, project, lazy = false) {
+  const image = document.createElement('img');
+  image.src = project.image;
+  image.alt = project.alt;
+  image.width = 1000;
+  image.height = 600;
+  image.decoding = 'async';
+  if (lazy) image.loading = 'lazy';
+  preview.replaceChildren(image);
+  preview.classList.toggle('device-preview', Boolean(project.phoneImage));
+  if (project.phoneImage) {
+    const phone = document.createElement('img');
+    phone.className = 'device-phone';
+    phone.src = project.phoneImage;
+    phone.alt = 'WebTyper 手機介面';
+    phone.width = 785;
+    phone.height = 1622;
+    phone.decoding = 'async';
+    if (lazy) phone.loading = 'lazy';
+    preview.append(phone);
+  }
+}
+
 function createCard(project, index) {
   const card = document.createElement('article');
   card.className = 'card';
   card.style.setProperty('--delay', (index % 3) * 55 + 'ms');
   const preview = document.createElement('div');
   preview.className = 'card-preview';
-  const image = document.createElement('img');
-  image.src = project.image;
-  image.alt = project.alt;
-  image.width = 1000;
-  image.height = 600;
-  image.loading = 'lazy';
-  image.decoding = 'async';
-  preview.append(image);
+  renderPreview(preview, project, true);
   const body = document.createElement('div');
   body.className = 'card-body';
   const label = document.createElement('p');
@@ -103,9 +119,7 @@ function setupSpotlight(projects) {
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'true') return;
       for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
-      const image = panel.querySelector('img');
-      image.src = project.image;
-      image.alt = project.alt;
+      renderPreview(panel.querySelector('.spotlight-preview'), project);
       panel.querySelector('.kicker').textContent = project.label;
       panel.querySelector('h3').textContent = project.title;
       panel.querySelector('.spotlight-copy > p:not(.kicker)').textContent = project.description;

@@ -70,7 +70,7 @@ img{display:block;max-width:100%;height:auto}
 .spotlight-controls button{border:1px solid #a8c1be;background:white;border-radius:8px;color:var(--ink);min-height:44px;padding:6px 15px}
 .spotlight-controls button:hover,.spotlight-controls button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}
 .spotlight{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:#102a33;color:#edfefa;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
-.spotlight>img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.spotlight-preview:not(.device-preview)>img{width:100%;height:100%;min-height:260px;object-fit:cover}
 .spotlight-copy{padding:clamp(20px,4vw,52px);align-self:center}
 .spotlight-copy h3{font-size:clamp(1.7rem,3vw,3.1rem);margin-bottom:12px}
 .spotlight-copy .kicker{color:#9ff4d7}
@@ -88,7 +88,7 @@ img{display:block;max-width:100%;height:auto}
 .card-links a{margin-top:0}
 .card .tags{margin:0 0 8px}
 .card .tags li{font-size:.77rem}
-@media(max-width:700px){.spotlight{grid-template-columns:1fr}.spotlight>img{min-height:0;height:auto}.featured{padding-top:12px}.search{flex-basis:100%}}
+@media(max-width:700px){.spotlight{grid-template-columns:1fr}.spotlight-preview:not(.device-preview)>img{min-height:0;height:auto}.featured{padding-top:12px}.search{flex-basis:100%}}
 @media (prefers-reduced-motion:no-preference){
   .hero-art::after{animation:scan 2.4s .18s ease-out}
   .hero>div:first-child{animation:arrive .62s ease-out both}
@@ -130,3 +130,12 @@ img{display:block;max-width:100%;height:auto}
 .timeline time{padding-left:19px}
 @media(max-width:740px){.pathways{grid-template-columns:1fr;margin-bottom:32px}.pathway{min-height:58px}}
 @media(prefers-reduced-motion:reduce){.pathway{transition:none}}
+
+.spotlight-preview{min-width:0}
+.device-preview{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:12px;padding:12px;background:#142a29}
+.device-preview>img:first-child{max-width:100%;width:auto;height:100%;max-height:220px;aspect-ratio:auto;object-fit:contain;background:transparent;border-radius:9px}
+.device-preview>img.device-phone{width:auto;height:100%;max-height:220px;aspect-ratio:auto;object-fit:contain;background:transparent;clip-path:inset(0 round 15% / 7.3%)}
+.card-preview.device-preview{aspect-ratio:2/1;grid-template-rows:minmax(0,1fr)}
+.spotlight-preview.device-preview{grid-template-rows:minmax(0,1fr);padding:18px}
+.spotlight-preview.device-preview>img{max-height:320px}
+@media(max-width:700px){.spotlight-preview.device-preview{height:255px}}
