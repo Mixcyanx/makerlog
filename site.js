@@ -109,6 +109,12 @@ function setupSpotlight(projects) {
       panel.querySelector('.kicker').textContent = project.label;
       panel.querySelector('h3').textContent = project.title;
       panel.querySelector('.spotlight-copy > p:not(.kicker)').textContent = project.description;
+      const tags = project.tags.map((tag) => {
+        const item = document.createElement('li');
+        item.textContent = tag;
+        return item;
+      });
+      panel.querySelector('.spotlight-meta').replaceChildren(...tags);
       panel.querySelector('.button').href = project.url;
       panel.querySelector('.spotlight-links a:last-child').href = project.repository;
       panel.classList.remove('switch');
@@ -150,15 +156,24 @@ async function loadProjects() {
   setupSpotlight(projects.slice(0, 3));
   updateResults();
   search.addEventListener('input', updateResults);
-  filters.addEventListener('click', (event) => {
-    const button = event.target.closest('button[data-filter]');
-    if (!button) return;
+  function selectCategory(button) {
     for (const option of filters.querySelectorAll('button')) {
       option.setAttribute('aria-pressed', String(option === button));
     }
     category = button.dataset.filter;
     updateResults();
+  }
+
+  filters.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-filter]');
+    if (button) selectCategory(button);
   });
+  for (const pathway of document.querySelectorAll('.pathway')) {
+    pathway.addEventListener('click', () => {
+      search.value = '';
+      selectCategory(filters.querySelector('[data-filter="' + pathway.dataset.category + '"]'));
+    });
+  }
 }
 
 if (grid) {

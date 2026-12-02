@@ -131,15 +131,6 @@
     "url": "projects/unity-rehab.html"
   },
   {
-    "title": "轉速量測裝置",
-    "category": "hardware",
-    "label": "硬體",
-    "description": "把旋轉訊號轉成易讀的每分鐘轉數。",
-    "image": "assets/tachometer.png",
-    "alt": "轉速量測裝置概念示意",
-    "url": "projects/tachometer.html"
-  },
-  {
     "title": "USB HID 操作裝置",
     "category": "hardware",
     "label": "硬體",
