@@ -129,23 +129,5 @@
     "image": "assets/unity-rehab.png",
     "alt": "Unity 復健互動遊戲概念示意",
     "url": "projects/unity-rehab.html"
-  },
-  {
-    "title": "USB HID 操作裝置",
-    "category": "hardware",
-    "label": "硬體",
-    "description": "將實體操作轉為電腦可辨識的輸入。",
-    "image": "assets/usb-hid.png",
-    "alt": "USB HID 操作裝置概念示意",
-    "url": "projects/usb-hid.html"
-  },
-  {
-    "title": "MakerLog 作品集",
-    "category": "web",
-    "label": "網頁",
-    "description": "整合專案介紹、作品分類與開發紀錄的響應式網站。",
-    "image": "assets/makerlog.png",
-    "alt": "MakerLog 作品集概念示意",
-    "url": "projects/makerlog.html"
   }
 ]
