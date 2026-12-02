@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Unity 復健互動遊戲",
+    "category": "game",
+    "label": "遊戲",
+    "description": "把復健動作轉為遊戲挑戰，透過畫面回饋提示操作進度。",
+    "image": "assets/unity-rehab.png",
+    "alt": "Unity 復健互動遊戲概念示意",
+    "url": "projects/unity-rehab.html"
+  },
+  {
+    "title": "轉速量測裝置",
+    "category": "hardware",
+    "label": "硬體",
+    "description": "把旋轉訊號轉成易讀的每分鐘轉數。",
+    "image": "assets/tachometer.png",
+    "alt": "轉速量測裝置概念示意",
+    "url": "projects/tachometer.html"
+  },
+  {
+    "title": "USB HID 操作裝置",
+    "category": "hardware",
+    "label": "硬體",
+    "description": "將實體操作轉為電腦可辨識的輸入。",
+    "image": "assets/usb-hid.png",
+    "alt": "USB HID 操作裝置概念示意",
+    "url": "projects/usb-hid.html"
+  },
+  {
+    "title": "MakerLog 作品集",
+    "category": "web",
+    "label": "網頁",
+    "description": "整合專案介紹、作品分類與開發紀錄的響應式網站。",
+    "image": "assets/makerlog.png",
+    "alt": "MakerLog 作品集概念示意",
+    "url": "projects/makerlog.html"
+  }
+]
