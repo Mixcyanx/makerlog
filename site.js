@@ -143,7 +143,7 @@ function setupSpotlight(projects) {
 const grid = document.querySelector('#projects');
 
 async function loadProjects() {
-  const response = await fetch('./projects.json');
+  const response = await fetch('./projects.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error('Projects unavailable');
   const projects = await response.json();
   const filters = document.querySelector('.filters');
