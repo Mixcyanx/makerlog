@@ -55,13 +55,13 @@
     "image": "assets/livoro-training.webp",
     "alt": "LIVORO 復健訓練工作站，展示超市購物、氣球地雷、競速記憶與姿勢對決",
     "url": "projects/unity-rehab.html",
-    "repository": "https://github.com/Mixcyanx/Livoro_Pages",
     "month": "2026-04",
     "tags": [
       "Unity",
       "動作辨識",
       "認知訓練"
-    ]
+    ],
+    "availability": "遊戲檔案目前非公開"
   },
   {
     "title": "雙重 N-Back",

@@ -84,6 +84,12 @@ function createCard(project, index) {
     }
     body.append(tags);
   }
+  if (project.availability) {
+    const note = document.createElement('p');
+    note.className = 'release-note';
+    note.textContent = project.availability;
+    body.append(note);
+  }
   const links = document.createElement('div');
   links.className = 'card-links';
   const link = document.createElement('a');

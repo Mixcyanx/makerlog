@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#f7faf9">
-<link rel="stylesheet" href="style.css">
-<script src="site.js?v=20261202-livoro" defer></script>
+<link rel="stylesheet" href="style.css?v=livoro-case">
+<script src="site.js?v=livoro-case" defer></script>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -20,12 +20,17 @@
 <nav id="nav" aria-label="主選單"><a href="#featured">焦點作品</a><a href="#works">作品展間</a><a href="#timeline">開發紀錄</a><a href="#about">關於我</a></nav>
 </div></header>
 <main id="main">
-<section class="wrap hero">
-<div><p class="kicker">莊鈞全 <span>／</span> 個人作品集</p>
-<h1>把點子做成<br><em>能操作的作品。</em></h1>
-<p class="intro">從 3D 網頁、AI 互動到硬體裝置，記錄每個作品想解決的問題，以及從構想到實作的過程。</p>
-<a class="button" href="#works">查看作品 <span aria-hidden="true">↘</span></a></div>
-<div class="hero-art"><img class="hero-image" src="assets/bench.png" width="960" height="660" alt="深藍色工作台的概念插畫，包含訊號波形、電路與操作介面"></div>
+<section class="wrap feature-hero" aria-labelledby="hero-title">
+<div class="feature-intro">
+<div><p class="kicker">莊鈞全 ／ 互動設計與前端實作</p>
+<h1 id="hero-title">把動作化為<br>遊戲的回饋。</h1></div>
+<div><p class="intro">LIVORO 將復健動作與認知練習融入四款 Unity 遊戲，透過畫面提示操作進度。</p>
+<div class="feature-actions"><a class="button" href="projects/unity-rehab.html">閱讀 LIVORO 案例 <span aria-hidden="true">↗</span></a><a href="#works">全部作品 ↓</a></div></div>
+</div>
+<figure class="hero-feature-figure">
+<img src="assets/livoro-training.webp" width="1600" height="1000" fetchpriority="high" alt="LIVORO 復健訓練工作站與四款遊戲的實際畫面">
+<figcaption><span>LIVORO 復健訓練工作站｜實際畫面</span><span class="release-note">遊戲檔案目前非公開</span></figcaption>
+</figure>
 </section>
 <nav class="wrap pathways" aria-label="依方向瀏覽作品">
 <a class="pathway" href="#works" data-category="web"><span class="pathway-icon" aria-hidden="true">WEB</span><span><strong>網頁與工具</strong><small>3D 視覺化、AI 互動與校園工具</small></span><span class="pathway-arrow" aria-hidden="true">↗</span></a>
@@ -53,6 +58,6 @@
 <ol class="timeline"><li><time datetime="2026-03">2026 年 3 月</time><div><h3>WebTyper 連接網頁與硬體</h3><p>以藍牙傳送文字，讓開發板模擬 USB 鍵盤。</p></div></li><li><time datetime="2026-04">2026 年 4 月</time><div><h3>CORA AI 與 LIVORO</h3><p>探索互動 Avatar、藥物資訊介面及復健遊戲展示。</p></div></li><li><time datetime="2026-10">2026 年 10 月</time><div><h3>Webphoon 3D 颱風工作台</h3><p>把颱風資料放上可操作的 3D 地球。</p></div></li><li><time datetime="2026-11">2026 年 11 月</time><div><h3>提出 MakerLog 期中企劃</h3><p>整理作品方向，規劃分類、專案詳情與手機版瀏覽動線。</p></div></li><li><time datetime="2026-12">2026 年 12 月</time><div><h3>製作作品集網站</h3><p>建立靜態頁面，加入作品篩選、獨立詳情頁與可下載的作品履歷。</p></div></li></ol></section>
 <section id="about" class="about"><div class="wrap section about-grid"><div><p class="kicker">ABOUT</p><h2>我是莊鈞全。</h2><p>我把互動設計、程式與硬體實作放進同一個作品集，讓每個作品的用途和開發過程都能被看見。</p><ul class="tags"><li>Unity</li><li>互動設計</li><li>硬體實作</li><li>HTML / CSS / JavaScript</li></ul></div><div class="resume"><h3>作品履歷</h3><p>一頁整理專案方向與使用技術。</p><a class="button" href="assets/resume.pdf" download>下載作品履歷 PDF <span aria-hidden="true">↓</span></a><p id="contact"><a href="https://github.com/Mixcyanx">GitHub 個人頁面 ↗</a></p></div></div></section>
 </main>
-<footer class="wrap footer"><span>MakerLog © 2026 莊鈞全</span><a href="#main">回到頂端 ↑</a></footer>
+<footer class="wrap footer"><span>MakerLog © 2026 莊鈞全</span><div class="footer-links"><a href="design.html">設計規範</a><a href="#main">回到頂端 ↑</a></div></footer>
 </body>
 </html>
