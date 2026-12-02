@@ -48,17 +48,18 @@
     "phoneImage": "assets/webtyper-phone.png"
   },
   {
-    "title": "LIVORO",
+    "title": "LIVORO｜Unity 復健互動遊戲",
     "category": "game",
     "label": "復健 × 遊戲",
-    "description": "展示智慧復健與認知訓練遊戲系統，從網站了解系統的定位與應用。",
+    "description": "以 Unity 將復健動作與認知練習做成四個遊戲，透過畫面回饋提示操作進度。",
     "image": "assets/livoro-training.webp",
     "alt": "LIVORO 復健訓練工作站，展示超市購物、氣球地雷、競速記憶與姿勢對決",
-    "url": "https://mixcyanx.github.io/Livoro_Pages/",
+    "url": "projects/unity-rehab.html",
     "repository": "https://github.com/Mixcyanx/Livoro_Pages",
     "month": "2026-04",
     "tags": [
-      "復健",
+      "Unity",
+      "動作辨識",
       "認知訓練"
     ]
   },
@@ -121,14 +122,5 @@
       "題庫",
       "測驗"
     ]
-  },
-  {
-    "title": "Unity 復健互動遊戲",
-    "category": "game",
-    "label": "遊戲",
-    "description": "把復健動作轉為遊戲挑戰，透過畫面回饋提示操作進度。",
-    "image": "assets/unity-rehab.png",
-    "alt": "Unity 復健互動遊戲概念示意",
-    "url": "projects/unity-rehab.html"
   }
 ]

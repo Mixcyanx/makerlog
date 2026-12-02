@@ -88,7 +88,7 @@ function createCard(project, index) {
   links.className = 'card-links';
   const link = document.createElement('a');
   link.href = project.url;
-  link.textContent = project.repository ? '開啟展示 ↗' : '查看詳情 ↗';
+  link.textContent = project.url.startsWith('https://') ? '開啟展示 ↗' : '查看詳情 ↗';
   link.setAttribute('aria-label', link.textContent + ' ' + project.title);
   links.append(link);
   if (project.repository) {
