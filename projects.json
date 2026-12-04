@@ -61,7 +61,8 @@
       "動作辨識",
       "認知訓練"
     ],
-    "availability": "遊戲檔案目前非公開"
+    "availability": "遊戲檔案目前非公開",
+    "video": "assets/livoro-demo.mp4"
   },
   {
     "title": "雙重 N-Back",

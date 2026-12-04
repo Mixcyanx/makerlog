@@ -20,6 +20,13 @@ document.addEventListener('keydown', (event) => {
 });
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const launchVideo = document.querySelector('[data-launch-video]');
+if (launchVideo && !reducedMotion.matches) {
+  launchVideo.muted = true;
+  launchVideo.play().catch(() => {
+    // The native controls remain available when autoplay is blocked.
+  });
+}
 const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -37,6 +44,16 @@ function renderPreview(preview, project, lazy = false) {
   image.decoding = 'async';
   if (lazy) image.loading = 'lazy';
   preview.replaceChildren(image);
+  if (project.video) {
+    const video = document.createElement('video');
+    video.src = project.video;
+    video.poster = project.image;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    video.setAttribute('aria-label', 'LIVORO 訓練工作站示範錄影');
+    preview.replaceChildren(video);
+  }
   preview.classList.toggle('device-preview', Boolean(project.phoneImage));
   if (project.phoneImage) {
     const phone = document.createElement('img');
