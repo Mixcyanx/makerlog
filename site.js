@@ -20,13 +20,28 @@ document.addEventListener('keydown', (event) => {
 });
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const launchVideo = document.querySelector('[data-launch-video]');
-if (launchVideo && !reducedMotion.matches) {
-  launchVideo.muted = true;
-  launchVideo.play().catch(() => {
-    // The native controls remain available when autoplay is blocked.
+function attachVideoToggle(video) {
+  const surface = document.createElement('div');
+  surface.className = 'video-surface';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'video-toggle';
+  const updateLabel = () => {
+    toggle.setAttribute('aria-label', video.paused ? '播放 LIVORO 示範錄影' : '暫停 LIVORO 示範錄影');
+  };
+  const play = () => video.play().catch(updateLabel);
+  toggle.addEventListener('click', () => {
+    if (video.paused) play();
+    else video.pause();
   });
+  for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updateLabel);
+  video.before(surface);
+  surface.append(video, toggle);
+  updateLabel();
+  if (video.hasAttribute('data-launch-video') && !reducedMotion.matches) play();
 }
+
+for (const video of document.querySelectorAll('.hero-feature-figure video')) attachVideoToggle(video);
 const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -48,11 +63,11 @@ function renderPreview(preview, project, lazy = false) {
     const video = document.createElement('video');
     video.src = project.video;
     video.poster = project.image;
-    video.controls = true;
     video.playsInline = true;
     video.preload = 'none';
     video.setAttribute('aria-label', 'LIVORO 訓練工作站示範錄影');
     preview.replaceChildren(video);
+    attachVideoToggle(video);
   }
   preview.classList.toggle('device-preview', Boolean(project.phoneImage));
   if (project.phoneImage) {
