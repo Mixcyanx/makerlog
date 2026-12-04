@@ -52,7 +52,7 @@
     "category": "game",
     "label": "復健 × 遊戲",
     "description": "以 Unity 將復健動作與認知練習做成四個遊戲，透過畫面回饋提示操作進度。",
-    "image": "assets/livoro-training.webp",
+    "image": "assets/livoro-demo-poster.webp",
     "alt": "LIVORO 復健訓練工作站，展示超市購物、氣球地雷、競速記憶與姿勢對決",
     "url": "projects/unity-rehab.html",
     "month": "2026-04",
