@@ -1,11 +1,11 @@
 [
   {
-    "title": "Webphoon｜風域",
+    "title": "Webphoon 風域",
     "category": "web",
     "label": "3D 視覺化",
     "description": "在可操作的 3D 地球上切換視角與圖層，探索颱風動態。",
     "image": "assets/webphoon.webp",
-    "alt": "Webphoon｜風域公開作品畫面",
+    "alt": "Webphoon 風域公開作品畫面",
     "url": "https://mixcyanx.github.io/Webphoon/",
     "repository": "https://github.com/Mixcyanx/Webphoon",
     "month": "2026-10",
@@ -48,7 +48,7 @@
     "phoneImage": "assets/webtyper-phone.png"
   },
   {
-    "title": "LIVORO｜Unity 復健互動遊戲",
+    "title": "LIVORO Unity 復健互動遊戲",
     "category": "game",
     "label": "復健 × 遊戲",
     "description": "以 Unity 將復健動作與認知練習做成四個遊戲，透過畫面回饋提示操作進度。",
